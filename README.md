@@ -86,57 +86,6 @@ CGCBUS/
 └── .gitignore              # Production-grade Git ignore safety list
 ```
 
----
-
-## ⚙️ Environment Configuration
-
-### Backend Setup (`server/.env`)
-Create a `.env` file in the `server` directory and configure the variables:
-
-```env
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/cgcbus?retryWrites=true&w=majority
-JWT_SECRET=your_jwt_signing_secret_here
-```
-
----
-
-## 🚀 Running the Application Locally
-
-### Step 1: Install Dependencies
-Open your terminal and run install commands in both client and server directories:
-
-```bash
-# Install Server dependencies
-cd server
-npm install
-
-# Install Client dependencies
-cd ../client
-npm install
-```
-
-### Step 2: Seed & Run Server
-Run the Express backend:
-
-```bash
-cd server
-npm run dev
-```
-*Note: On the first boot, Mongoose will automatically connect to MongoDB, seed the default routes with the updated pricing, and create a permanent Admin account:*
-- **Username (Roll Number)**: `admin`
-- **Password**: `admin123`
-
-### Step 3: Run Client
-Run the Vite development server:
-
-```bash
-cd client
-npm run dev
-```
-The client app will be accessible at: **`http://localhost:5173`**
-
----
 
 ## 🚌 Default Route Seeding Details
 
@@ -151,10 +100,5 @@ When the database initializes, the following routes and fees are seeded by defau
 | **Route 5** | Route 5: Ropar to CGC | Ropar Bus Stand ↔ Kurali ↔ Kharar ↔ CGC Jhanjeri | **₹40,000** |
 
 ---
+PANKAJ KUMAR 
 
-## 🔒 GitHub & Production Safety
-A comprehensive root-level `.gitignore` is configured to prevent pushing sensitive variables and build outputs to GitHub:
-- Excludes development environment files (`.env`, `.env.local`)
-- Excludes dependency directories (`node_modules`)
-- Excludes local build directories (`client/dist`)
-- Excludes OS cache files (`Thumbs.db`, `.DS_Store`) and log dumps.
