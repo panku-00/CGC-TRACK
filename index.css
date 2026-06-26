@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "./styles/animations.css";
+
+@theme {
+  --color-primary: #A6192E;
+  --color-primary-hover: #8a0c14;
+  --color-primary-light: #FFF0F1;
+  --color-accent: #FFB020;
+  --color-bg: #F4F5F9;
+  --color-card: #FFFFFF;
+  --color-text: #1A1C29;
+  --color-text-muted: #7E8494;
+  --color-success: #22C55E;
+  --color-danger: #EF4444;
+  --color-warning: #F59E0B;
+  --font-main: 'Inter', sans-serif;
+  --font-times: 'Times New Roman', Times, serif;
+  --radius-card: 20px;
+  --radius-btn: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 24px rgba(26,28,41,0.08);
+  --shadow-nav: 0 -4px 24px rgba(26,28,41,0.06);
+  --shadow-lg: 0 8px 32px rgba(26,28,41,0.12);
+}
+
+:root {
+  --retro-dots: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+}
+
+.dark {
+  --color-bg: #090B11;
+  --color-card: #121824;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-primary-light: #2D0F13;
+  --retro-dots: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+}
+
+
+@layer base {
+  html, body {
+    @apply bg-bg text-text font-main antialiased selection:bg-primary-light selection:text-primary;
+    overscroll-behavior-y: none;
+    overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+    overflow-y: auto;   /* Force vertical scroll support */
+    -webkit-text-size-adjust: 100%; /* Prevent iOS text size inflation */
+  }
+
+  /* Safe area padding for notched devices */
+  .pt-safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe-offset-4 {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+  }
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  /* Improve touch targets on mobile */
+  @media (pointer: coarse) {
+    button, a, select, input {
+      min-height: 44px;
+    }
+  }
+}
